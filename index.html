@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Año Nuevo Karen</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="imgBox">
+      <div class="bark"></div>
+      <img src="feliz-año-nuevo-concepto-de-celebración-post-tarjeta-texto-brillante-sobre-fondo-oscuro-el-394276165.webp" alt="Año Nuevo Amistad">
+    </div>
+    <div class="details">
+      <h4 class="color2 margin">¡FELIZ AÑO 2026, KAREN!</h4>
+      <p>Karen, no quería terminar el año sin decirte que tu amistad es simplemente increíble.</p>
+      <p>Me alegra tanto que hayamos coincidido y que seas mi amiga; te quiero muchísimo desde que íbamos en la preparatoria.</p>
+      <p>Gracias por todos los momentos que hemos compartido desde entonces y por seguir presente en mi vida.</p>
+      <p>Espero que este nuevo año te traiga muchísima felicidad y que logres todo lo que te propongas, te quiero muchisimo y eso tu lo sabes.</p>
+      <p>¡Por muchos años más de amistad y risas juntos, TE QUIERO MUCHISIMO KAREN💗!</p>
+      <p class="text-right">¡Feliz Año Nuevo! Con mucho cariño, Abiel ♥</p>
+    </div>
+  </div>
+
+  <audio id="anniversaryAudio" loop>
+    <source src="Daniela_Ml_chov_-_Golden_Hour_Piano_Cover_(mp3.pm).mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <script>
+    const card = document.querySelector('.card');
+    const audio = document.getElementById('anniversaryAudio');
+    let isOpen = false;
+    let audioPlaying = false;
+
+    function playAudio() {
+      if (!audioPlaying) {
+        audio.play().then(() => {
+          audioPlaying = true;
+        }).catch(error => {
+          console.log('Autoplay blocked:', error);
+        });
+      }
+    }
+
+    if (window.innerWidth <= 550) {
+      card.addEventListener('click', () => {
+        isOpen = !isOpen;
+        const imgBox = card.querySelector('.imgBox');
+        const bark = card.querySelector('.bark');
+        if (isOpen) {
+          imgBox.style.transform = 'rotateY(-90deg)';
+          bark.style.opacity = '1';
+          bark.style.boxShadow = '350px 200px 80px rgba(0, 0, 0, .3) inset';
+          playAudio();
+        } else {
+          imgBox.style.transform = 'rotateY(0deg)';
+          bark.style.opacity = '0';
+          bark.style.boxShadow = 'none';
+        }
+      });
+    } else {
+      card.addEventListener('mouseover', () => {
+        playAudio();
+      });
+    }
+  </script>
+</body>
+</html>
